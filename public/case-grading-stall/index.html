@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: a 10-day grading stall · Kyryll Nehaturov</title>
+<meta name="description" content="How a single n8n execution slot stopped my job pipeline for 10 days, and how my agent loop traced and fixed it.">
+<style>
+  :root { --bg:#0f1115; --fg:#e7e9ee; --muted:#9aa3b2; --line:#2a2f3a; --accent:#7cc4ff; --card:#161a22; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fbfbfc; --fg:#15181e; --muted:#5b6473; --line:#dfe3ea; --accent:#0b6bcb; --card:#ffffff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:40px 22px 80px; }
+  a { color:var(--accent); }
+  .back { display:inline-block; margin-bottom:28px; text-decoration:none; }
+  h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; }
+  h2 { font-size:1.25rem; margin:42px 0 12px; }
+  .lede { color:var(--muted); font-size:1.08rem; margin:0 0 28px; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:0 0 8px; }
+  .fact { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .fact b { display:block; font-size:1.35rem; }
+  .fact span { color:var(--muted); font-size:.9rem; }
+  ol.timeline { list-style:none; padding:0; margin:0; border-left:2px solid var(--line); }
+  ol.timeline li { position:relative; padding:0 0 18px 22px; }
+  ol.timeline li::before { content:""; position:absolute; left:-7px; top:9px; width:12px; height:12px; border-radius:50%; background:var(--accent); }
+  .t { font-variant-numeric:tabular-nums; color:var(--muted); font-size:.9rem; display:block; }
+  code { font:.88em ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--card); border:1px solid var(--line); border-radius:5px; padding:1px 5px; }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  ul li { margin:6px 0; }
+  footer { margin-top:48px; color:var(--muted); font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Back to portfolio</a>
+  <h1>Case study: a 10-day grading stall</h1>
+  <p class="lede">My job pipeline kept running for 10 days without grading a single role. The containers were up and n8n kept starting new runs. This is how it was found and fixed, in October 2026.</p>
+
+  <div class="facts">
+    <div class="fact"><b>10 days</b><span>without new grades</span></div>
+    <div class="fact"><b>1,097</b><span>scheduled runs stuck in the queue</span></div>
+    <div class="fact"><b>2 review rounds</b><span>before anything touched production</span></div>
+    <div class="fact"><b>~13 hours</b><span>from the fix card to the first new grade</span></div>
+  </div>
+
+  <h2>The system</h2>
+  <p>I run a self-hosted pipeline for my own job search. n8n workflows on Podman and PostgreSQL collect vacancies (Stage 1), analyse and filter them (Stage 2), and send the relevant ones to grading agents through a Kanban board (Stage 3). A separate set of agents develops the pipeline: a design agent writes each change as a card, a coding agent builds it in its own git worktree, a separate review run checks the exact result, and an operator agent applies it to production.</p>
+
+  <h2>What I noticed</h2>
+  <p>On 11 October no new grades had appeared for days, even though the containers were up and n8n kept starting new runs. I reported that grading had stopped and made it priority one.</p>
+
+  <h2>How it was traced and fixed</h2>
+  <ol class="timeline">
+    <li><span class="t">11 Oct, 23:04</span>The design agent turned my report into a card: get roles graded again within 24 hours, with proof from real runs, not just passing tests.</li>
+    <li><span class="t">12 Oct, 00:35</span>The coding agent's first version went to review and was sent back with three defects. One example: a single malformed timestamp in the data would have crashed the whole dispatch step instead of being logged and skipped.</li>
+    <li><span class="t">03:05</span>The second version fixed all three. The review run re-ran the test suite on its own: 128 passed.</li>
+    <li><span class="t">03:19</span>The first rollout was refused by the migration runner. Two database migration files had been edited after they were applied, so their checksums no longer matched. Nothing was applied. The agents restored the files to their applied versions.</li>
+    <li><span class="t">03:54</span>The rollout landed. One migration had to wait for a database lock that a long Stage 2 query had held for 9 minutes.</li>
+    <li><span class="t">04:20</span><strong>Root cause found.</strong> n8n was allowed only one production execution at a time (<code>N8N_CONCURRENCY_PRODUCTION_LIMIT=1</code>). Dead "running" executions from 2 to 9 October still held that slot. Behind them, 1,097 scheduled runs were queued, among them 655 for Stage 2, 219 for the health watchdog, 110 for Stage 3 and 109 for Stage 1. Stage 3 never got its turn, so no roles reached the graders.</li>
+    <li><span class="t">04:51</span>The queue was cleared: the stuck executions were recorded, then marked as crashed with the engine stopped.</li>
+    <li><span class="t">06:33</span><strong>Structural fix.</strong> Production slots went from 1 to 2 and n8n's PostgreSQL pool was set to 4 connections, after measuring the headroom first: n8n used about 674 MB of its 3.2 GB memory cap, and PostgreSQL had 10 of 100 connections in use. Only the n8n container was recreated.</li>
+    <li><span class="t">07:01 to 09:04</span>Three scheduled Stage 3 runs completed on their own.</li>
+    <li><span class="t">09:38</span>Stage 2 got a single-flight lock, so an overlapping run now skips instead of piling up behind the previous one.</li>
+    <li><span class="t">11:58</span>The first new grade was saved, after two smaller blockers further down the line were fixed too.</li>
+  </ol>
+
+  <h2>What I took from it</h2>
+  <ul>
+    <li><strong>Alive is not the same as working.</strong> For 10 days everything looked alive. I now judge the pipeline by its output, such as grades saved per day, not by whether its processes are up.</li>
+    <li><strong>Know what your monitoring can't see.</strong> These workflows were set not to store successful runs, so "no successful runs" looked like a failure even after the fix. Progress had to be measured in the data itself.</li>
+    <li><strong>Guards that say no are worth it.</strong> The migration checksum refusal stopped a rollout that would have applied edited migrations to production.</li>
+    <li><strong>Review before production pays off.</strong> The review round caught three real defects before anything went live.</li>
+  </ul>
+
+  <h2>Who did what</h2>
+  <p class="note">I noticed the stall, set the priority and designed the agent loop that handled it. The agents did the tracing, the code, the review and the rollout. All times are CEST and come from the card's own event log and the saved rollout files.</p>
+
+  <footer>Kyryll Nehaturov · <a href="../">Portfolio</a> · <a href="mailto:nehaturov@gmail.com">nehaturov@gmail.com</a></footer>
+</main>
+</body>
+</html>

@@ -97,6 +97,14 @@ function App() {
     linkLabel?: string
   }[] = [
     {
+      title: 'Case study: a 10-day grading stall',
+      stack: ['n8n', 'PostgreSQL', 'Agent review loop', 'Incident'],
+      description:
+        'My job pipeline stopped grading for 10 days while every service looked alive. I noticed it and made it the top priority. My agents traced it to a single n8n execution slot held by dead runs, with 1,097 scheduled runs queued behind it. After two review rounds, grading ran again about 13 hours later.',
+      demoUrl: './case-grading-stall/index.html',
+      linkLabel: 'Read the case study',
+    },
+    {
       title: 'Self-hosted multi-agent system',
       stack: ['Hermes Agent', 'Claude', 'Kanban dispatch', 'Telegram'],
       description:
@@ -120,7 +128,7 @@ function App() {
       description:
         'Research agents maintain a 16,000+ page wiki of employers and skills that the grading agents use. Compile workers check each claim against its source before it lands on a page.',
       demoUrl: './wiki-pipeline-demo/index.html',
-      linkLabel: 'Architecture demo (May 2026)',
+      linkLabel: 'Early design (May 2026 snapshot)',
     },
     {
       title: 'Visitech GIS project',
@@ -154,10 +162,10 @@ function App() {
   ]
 
   const experience = [
-    { period: 'Oct 2022 – present', role: 'Driver, courier, order picker', company: 'Uber / Bolt, Thuisbezorgd, D-Logistiek' },
     { period: 'Jan 2026 – Aug 2026', role: 'Forward Deployed Engineer (part-time)', company: 'Syntalith.ai · OpenClaw agents for client companies’ CEOs' },
-    { period: 'Nov 2021 – Oct 2022', role: 'Front-End Developer', company: 'Coax Software' },
-    { period: 'Oct 2019 – Oct 2021', role: 'Junior Front-End Developer', company: 'Visitech' },
+    { period: 'Nov 2021 – Oct 2022', role: 'Frontend Developer', company: 'Coax Software' },
+    { period: 'Oct 2019 – Oct 2021', role: 'Frontend Developer', company: 'Visitech' },
+    { period: 'Oct 2022 – Dec 2026', role: 'Driver, courier, order picker', company: 'Uber / Bolt, Thuisbezorgd, D-Logistics · after relocating from Ukraine' },
   ]
 
   const stagger = (i: number) => `reveal reveal-stagger-${i + 1}`
@@ -234,8 +242,8 @@ function App() {
         <p className="hero-subtitle">
           Developer with 3 years of commercial JavaScript and TypeScript work
           (2019 to 2022). Since April 2026 I have designed and run a self-hosted
-          multi-agent system on Hermes Agent. Based in Leiden, with an unrestricted
-          right to work in the Netherlands.
+          multi-agent system on Hermes Agent. Based in Leiden, with the right to
+          work in the Netherlands (no work permit needed).
         </p>
         <div className="cta-row">
           <a className="btn btn-primary" href={`mailto:${email}`}>
