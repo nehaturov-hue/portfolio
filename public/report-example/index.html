@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What my agents send me: a graded roles report · Kyryll Nehaturov</title>
+<meta name="description" content="Real excerpts from the graded roles report my job-search agents send me on Telegram three times a day.">
+<style>
+  :root { --bg:#0f1115; --fg:#e7e9ee; --muted:#9aa3b2; --line:#2a2f3a; --accent:#7cc4ff; --chat:#0e1621; --bubble:#182533; --bfg:#e9eef3; --tag:#22344a; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fbfbfc; --fg:#15181e; --muted:#5b6473; --line:#dfe3ea; --accent:#0b6bcb; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:40px 22px 80px; }
+  a { color:var(--accent); }
+  .back { display:inline-block; margin-bottom:28px; text-decoration:none; }
+  h1 { font-size:1.9rem; line-height:1.25; margin:0 0 10px; }
+  .lede { color:var(--muted); margin:0 0 26px; }
+  .chat { background:var(--chat); border-radius:14px; padding:22px 16px; }
+  .msg { background:var(--bubble); color:var(--bfg); border-radius:12px 12px 12px 4px; padding:12px 14px; margin:0 0 14px; max-width:640px; font-size:15px; line-height:1.5; }
+  .msg:last-child { margin-bottom:0; }
+  .who { color:#6ab3f3; font-weight:600; font-size:13.5px; margin-bottom:4px; }
+  .time { color:#7b8a99; font-size:12px; text-align:right; margin-top:6px; }
+  .msg h3 { font-size:15px; margin:4px 0 6px; }
+  .msg a { color:#6ab3f3; }
+  .msg ul { margin:4px 0 8px 0; padding-left:18px; }
+  .msg li { margin:2px 0; }
+  .k { color:#8fb6d8; }
+  .summary { font-weight:600; }
+  .redact { background:#2b3a4c; color:#a9b7c6; border-radius:4px; padding:0 5px; font-size:13px; }
+  .label { font-weight:600; margin-top:8px; }
+  .notes { margin-top:28px; }
+  .notes li { margin:7px 0; }
+  footer { margin-top:40px; color:var(--muted); font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Back to portfolio</a>
+  <h1>What my agents send me</h1>
+  <p class="lede">My job-search agents grade every new vacancy against my real profile. Three times a day they send me a report on Telegram. These are two real report excerpts, trimmed for length.</p>
+
+  <div class="chat">
+    <div class="msg">
+      <div class="who">Jobseek, Graded Roles Report</div>
+      <div class="summary">📊 Jobseek: 63 new grades. 0 viable · 0 stretch · 35 long-shot · 28 blocked</div>
+      <div>Not shortlisted: 35 long-shot, 28 blocked. Main reasons: Dutch required ×23, commute too far ×3, several reasons ×2</div>
+      <div class="time">6 Dec 2026, 14:00</div>
+    </div>
+
+    <div class="msg">
+      <div class="who">Jobseek, Graded Roles Report</div>
+      <h3>STRETCH: <a href="https://www.arbeitnow.nl/jobs/companies/handpicked/ai-commerce-front-end-engineer-breda-303218">AI Commerce Front-end Engineer</a> @ Handpicked · Breda</h3>
+      <div><span class="k">Pay:</span> 3,200–4,800/month (reported; unverified) · <span class="k">Commute:</span> pass, borderline, ~81 min (estimated) · <span class="k">Language:</span> pass · <span class="k">Activity:</span> development</div>
+      <div><span class="k">Opportunity value:</span> strategic upside (uncertainty: medium)</div>
+      <div class="label">Value evidence</div>
+      <ul>
+        <li><b>Pay:</b> unknown. Advertised €3,200–€4,800, but the offer hours are not stated, so no "better pay" claim is made. <span class="redact">my current pay removed</span></li>
+        <li><b>Physical load:</b> better. Hybrid desk-based frontend work versus my current warehouse order picking.</li>
+        <li><b>Growth:</b> better. Explicit AI development program, coaching, €1,000 training budget and co-ownership.</li>
+      </ul>
+      <div class="label">Strengths</div>
+      <ul>
+        <li>Frontend: React, TypeScript, JavaScript, HTML5, CSS3, SASS with ~3 years of commercial development.</li>
+        <li>AI tooling: Claude Code in daily use, 12 Anthropic Academy certificates.</li>
+      </ul>
+      <div class="label">Gaps</div>
+      <ul>
+        <li>No PHP, Twig or BEM evidence; the job description expects basic PHP/Twig and BEM.</li>
+        <li>No e-commerce platform experience (Shopware/Magento/Shopify). Preferred only.</li>
+        <li>Dutch A1; the job description is in Dutch with client contact, but no explicit Dutch requirement is stated.</li>
+        <li>Commute to Breda from Leiden is not verifiable from the source data.</li>
+      </ul>
+      <div class="time">1 Dec 2026, 08:01</div>
+    </div>
+  </div>
+
+  <ul class="notes">
+    <li><b>What you're seeing:</b> each role is graded by an LLM agent against my profile, a set of grading rules and a wiki of employers and skills. The verdict (viable, stretch, long-shot, blocked) comes with the evidence behind it, including the gaps.</li>
+    <li><b>Most roles don't make it.</b> In this report 63 roles were graded and none were shortlisted, mostly because they require Dutch. That is the filter doing its job.</li>
+    <li><b>What's still in progress:</b> a second set of agents drafts and grades application packages for shortlisted roles. That lane hasn't delivered a package I'd send yet, so for now I write and send applications myself.</li>
+    <li><b>Edits:</b> I shortened both messages, reworded a few lines for readability, removed my own pay figure and left out two lines that a known report bug leaves empty. The verdicts, numbers and gaps are as delivered.</li>
+  </ul>
+
+  <footer>Kyryll Nehaturov · <a href="../">Portfolio</a> · <a href="../case-grading-stall/index.html">Case study: a 10-day grading stall</a></footer>
+</main>
+</body>
+</html>
