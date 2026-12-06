@@ -108,7 +108,7 @@ function App() {
       title: 'Self-hosted multi-agent system',
       stack: ['Hermes Agent', 'Claude', 'Kanban dispatch', 'Telegram'],
       description:
-        'I designed and run a system of 15 agent profiles, mainly for my own job search. It collects vacancies, grades them, drafts and reviews applications, and reports to me through a Telegram assistant. I make every apply decision myself.',
+        'I designed and run a system of 15 agent profiles, mainly for my own job search. It collects and grades vacancies, then reports to me through a Telegram assistant. A second set of agents drafts application packages; that part is still being tuned. I make every apply decision myself.',
       demoUrl: './report-example/index.html',
       linkLabel: 'See a real report',
     },
