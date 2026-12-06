@@ -116,7 +116,7 @@ function App() {
       title: 'Agent development loop',
       stack: ['Git worktrees', 'Reviewer agents', 'Kanban'],
       description:
-        'A design agent specifies each change and a coding agent builds it in its own git worktree. A separate reviewer agent approves the exact commit, and an operator agent merges and deploys it. The reviewer cannot commit or merge. Since October these agents have closed 900+ cards and produced 700+ commits.',
+        'A design agent specifies each change and a coding agent builds it in its own git worktree. A separate reviewer agent approves the exact commit, and an operator agent merges and deploys it. The reviewer cannot commit or merge. Since October these agents have closed 1,800+ cards and produced 700+ commits.',
     },
     {
       title: 'Job data pipeline',
