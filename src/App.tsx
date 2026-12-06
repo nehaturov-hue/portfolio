@@ -100,7 +100,7 @@ function App() {
       title: 'Case study: a 10-day grading stall',
       stack: ['n8n', 'PostgreSQL', 'Agent review loop', 'Incident'],
       description:
-        'My job pipeline stopped grading for 10 days while every service looked alive. I noticed it and made it the top priority. My agents traced it to a single n8n execution slot held by dead runs, with 1,097 scheduled runs queued behind it. After two review rounds, grading ran again about 13 hours later.',
+        'My job pipeline stopped grading for 10 days while every service looked alive. I noticed it and made it the top priority. My agents traced it to a single n8n execution slot held by dead runs, with 1,097 scheduled runs queued behind it. After two review rounds, grading ran again about 13 hours later. The agents did that work. My part is the system that takes a problem from a symptom to a reviewed fix in production.',
       demoUrl: './case-grading-stall/index.html',
       linkLabel: 'Read the case study',
     },
@@ -116,7 +116,7 @@ function App() {
       title: 'Agent development loop',
       stack: ['Git worktrees', 'Reviewer agents', 'Kanban'],
       description:
-        'A design agent specifies each change and a coding agent builds it in its own git worktree. A separate reviewer agent approves the exact commit, and an operator agent merges and deploys it. The reviewer cannot commit or merge. Since October these agents have closed 1,800+ cards and produced 700+ commits.',
+        'I built it as an end-to-end production loop. A design agent specifies each change and a coding agent builds it in its own git worktree. A separate reviewer agent approves the exact commit, and an operator agent merges and deploys it. The reviewer cannot commit or merge. Since October these agents have closed 1,800+ cards and produced 700+ commits.',
     },
     {
       title: 'Job data pipeline',
