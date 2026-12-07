@@ -164,10 +164,10 @@ function App() {
   ]
 
   const experience = [
-    { period: 'Jan 2026 – Aug 2026', role: 'Forward Deployed Engineer (part-time)', company: 'Syntalith.ai · OpenClaw agents for client companies’ CEOs, and an AI email tool with human review' },
+    { period: 'Aug 2025 – Present', role: 'Forward Deployed Engineer (part-time)', company: 'Syntalith.ai · OpenClaw agents for client companies’ CEOs, and an AI email tool with human review' },
     { period: 'Nov 2021 – Oct 2022', role: 'Frontend Developer', company: 'Coax Software' },
     { period: 'Oct 2019 – Oct 2021', role: 'Frontend Developer', company: 'Visitech' },
-    { period: 'Oct 2022 – Dec 2026', role: 'Driver, courier, order picker', company: 'Uber / Bolt, Thuisbezorgd, D-Logistics · after relocating from Ukraine' },
+    { period: 'Oct 2022 – Dec 2025', role: 'Driver, courier', company: 'Uber / Bolt, Thuisbezorgd · after relocating from Ukraine' },
   ]
 
   const stagger = (i: number) => `reveal reveal-stagger-${i + 1}`
@@ -242,10 +242,11 @@ function App() {
           </span>
         </h1>
         <p className="hero-subtitle">
-          Developer with 3 years of commercial JavaScript and TypeScript work
-          (2019 to 2022). Since April 2026 I have designed and run a self-hosted
-          multi-agent system on Hermes Agent. Based in Leiden, with the right to
-          work in the Netherlands (no work permit needed).
+          Forward Deployed Engineer at Syntalith.ai (part-time, since August
+          2025), after 3 years of commercial JavaScript and TypeScript work
+          (2019 to 2022). Since April 2026 I have also designed and run a
+          self-hosted multi-agent system on Hermes Agent. Based in Leiden, with
+          the right to work in the Netherlands (no work permit needed).
         </p>
         <div className="cta-row">
           <a className="btn btn-primary" href={`mailto:${email}`}>
