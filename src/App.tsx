@@ -164,7 +164,7 @@ function App() {
   ]
 
   const experience = [
-    { period: 'Aug 2025 – Present', role: 'Forward Deployed Engineer (part-time)', company: 'Syntalith.ai · OpenClaw agents for client companies’ CEOs, and an AI email tool with human review' },
+    { period: 'Aug 2025 – Present', role: 'Forward Deployed Engineer (part-time)', company: 'Syntalith.ai · AI agents for clients, from discovery with the people who do the job to evals on real cases and per-task model spend; OpenClaw agents for CEOs and an AI email tool with human review' },
     { period: 'Nov 2021 – Oct 2022', role: 'Frontend Developer', company: 'Coax Software' },
     { period: 'Oct 2019 – Oct 2021', role: 'Frontend Developer', company: 'Visitech' },
     { period: 'Oct 2022 – Dec 2025', role: 'Driver, courier', company: 'Uber / Bolt, Thuisbezorgd · after relocating from Ukraine' },
