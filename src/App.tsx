@@ -116,7 +116,9 @@ function App() {
       title: 'Agent development loop',
       stack: ['Git worktrees', 'Reviewer agents', 'Kanban'],
       description:
-        'I built it as an end-to-end production loop. A design agent specifies each change and a coding agent builds it in its own git worktree. A separate reviewer agent approves the exact commit, and an operator agent merges and deploys it. The reviewer cannot commit or merge. Since October these agents have closed 1,800+ cards and produced 700+ commits.',
+        'I built it as an end-to-end production loop. A design agent specifies each change and a coding agent builds it in its own git worktree. A separate reviewer agent approves the exact commit, and an operator agent merges and deploys it. The reviewer cannot commit or merge. Since October 2026 these agents have closed 2,500+ cards and merged 350+ changes, and the reviewer sent 600+ cards back for rework.',
+      demoUrl: 'https://github.com/nehaturov-hue/agent-harness',
+      linkLabel: 'See the code on GitHub',
     },
     {
       title: 'Job data pipeline',
